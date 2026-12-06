@@ -29,11 +29,16 @@ try {
       assert.match(html, /aria-label="Breadcrumb"/);
       assert.match(html, /class="app-acquisition"/);
       const expectedPrice = getLicensePrice(currentProduct);
-      assert.ok(html.includes(`<div class="app-header-pricing"><strong>${expectedPrice}</strong>`), `${route}: harga utama dari katalog`);
-      assert.ok(html.includes(`<strong class="app-license-price">${expectedPrice}</strong>`), `${route}: harga lisensi dari katalog`);
-      assert.match(html, /Sekali bayar/);
-      assert.match(html, /1 perangkat Android per pembelian/);
-      assert.match(html, /Pembelian lisensi dilakukan satu kali untuk satu perangkat Android\./);
+      if (currentProduct.hidePricing) {
+        assert.doesNotMatch(html, /class="app-header-pricing"|class="app-license-price"|Harga belum diumumkan|Ketentuan Lisensi/);
+        assert.match(html, /Cara Memasang/);
+      } else {
+        assert.ok(html.includes(`<div class="app-header-pricing"><strong>${expectedPrice}</strong>`), `${route}: harga utama dari katalog`);
+        assert.ok(html.includes(`<strong class="app-license-price">${expectedPrice}</strong>`), `${route}: harga lisensi dari katalog`);
+        assert.match(html, /Sekali bayar/);
+        assert.match(html, /1 perangkat Android per pembelian/);
+        assert.match(html, /Pembelian lisensi dilakukan satu kali untuk satu perangkat Android\./);
+      }
       assert.match(html, /Informasi teknis/);
       assert.match(html, /class="screenshot-track"|class="gallery-empty"/);
       for (const [label, key] of [['Versi', 'version'], ['Ukuran APK', 'fileSize'], ['Diperbarui', 'updatedAt']]) {
@@ -47,7 +52,8 @@ try {
       for (const product of products) {
         const card = cards.find(([, markup]) => markup.includes(`href="/produk/${product.id}"`));
         assert.ok(card, `/produk: kartu ${product.id}`);
-        assert.ok(card[1].includes(`<strong>${getLicensePrice(product)}</strong>`), `/produk: harga ${product.id} dari katalog`);
+        if (product.hidePricing) assert.doesNotMatch(card[1], /class="ready-app-license"|Harga belum diumumkan/);
+        else assert.ok(card[1].includes(`<strong>${getLicensePrice(product)}</strong>`), `/produk: harga ${product.id} dari katalog`);
         assert.ok(card[1].includes(`href="${product.downloadUrl}" target="_blank" rel="noopener noreferrer"`), `/produk: tautan APK ${product.id}`);
       }
     }
