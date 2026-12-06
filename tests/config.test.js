@@ -55,8 +55,10 @@ test('Katalog memiliki ID unik, konfigurasi valid, dan aset berteks alternatif',
       assert.match(product.licensePrice, /^Rp\d{1,3}(?:\.\d{3})*$/);
     }
     assert.equal(getLicensePrice(product), product.licensePrice ?? product.price);
-    assert.equal(product.paymentType, 'Sekali bayar');
-    assert.equal(product.licenseScope, '1 perangkat Android per pembelian');
+    if (!product.hidePricing) {
+      assert.equal(product.paymentType, 'Sekali bayar');
+      assert.equal(product.licenseScope, '1 perangkat Android per pembelian');
+    }
     assert.equal(typeof product.downloadUrl, 'string');
     if (product.downloadUrl) assert.ok(getDownloadUrl(product.downloadUrl));
     assert.ok(product.features.length);

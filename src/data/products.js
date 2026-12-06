@@ -342,6 +342,86 @@ export const products = [
     price: PRODUCT_PRICES.cleankick, priceNote: null,
     requirements: 'Perangkat Android. Versi minimum Android dan spesifikasi perangkat akan dikonfirmasi. Printer Bluetooth yang kompatibel diperlukan untuk mencetak struk.',
   },
+  {
+  "id": "daarut-taubah",
+  "icon": "./images/daarut-taubah/logo-masjid.png",
+  "name": "Masjid Daarut Taubah",
+  "category": "MASJID & IBADAH",
+  "developer": "Samatech.sbs dan Pengurus Masjid Daarut Taubah",
+  "platform": "Android",
+  "hidePricing": true,
+  "version": "0.1.0",
+  "minAndroid": "8.0 atau lebih baru",
+  "price": null,
+  "licensePrice": null,
+  "connection": "Internet diperlukan untuk fitur yang mengambil dan mengirim data",
+  "description": "Informasi masjid, ibadah, dan layanan jamaah dalam satu aplikasi.",
+  "aboutTitle": "Aplikasi Masjid Daarut Taubah",
+  "aboutParagraphs": [
+    "Aplikasi Masjid Daarut Taubah membantu jamaah mengikuti informasi masjid, melihat jadwal shalat dan kajian, serta menggunakan layanan donasi, infaq, zakat fitrah, dan tabungan qurban melalui HP Android."
+  ],
+  "features": [
+    "Jadwal shalat dan iqamah: lihat jadwal serta hitungan mundur menuju waktu shalat berikutnya. Notifikasi waktu shalat dan suaranya dapat diatur melalui akun.",
+    "Jadwal kajian dan siaran: lihat kajian rutin, kegiatan khusus, informasi kajian yang diliburkan, serta siaran atau rekaman yang disediakan pengurus.",
+    "Donasi dan infaq bulanan: pilih program atau sektor pembayaran, lihat rekening atau QRIS yang tersedia, lalu kirim data dan bukti pembayaran untuk diperiksa pengurus.",
+    "Zakat fitrah: lihat ketentuan zakat yang ditetapkan panitia dan catat pembayaran zakat uang atau penyerahan beras.",
+    "Tabungan dan marketplace qurban: pantau sisa tabungan dan gunakan saldo yang tersedia untuk membeli hewan atau bagian hewan qurban yang ditawarkan pengurus.",
+    "Riwayat transaksi: lihat riwayat dan status transaksi berdasarkan sektor melalui halaman Akun.",
+    "Pengumuman dan notifikasi: ikuti informasi masjid dan atur jenis notifikasi yang ingin diterima."
+  ],
+  "adminFeatures": "Admin yang terdaftar dapat mengelola informasi masjid, memeriksa dan mengonfirmasi setoran, mengelola keuangan, jadwal kajian, pengumuman, rekening dan QRIS, data jamaah, serta marketplace qurban.",
+  "installSteps": [
+    "Unduh file APK melalui tombol unduh.",
+    "Buka file yang selesai diunduh.",
+    "Jika diminta, izinkan pemasangan aplikasi dari sumber yang digunakan untuk mengunduh.",
+    "Setelah terpasang, buka aplikasi lalu masuk atau daftar akun.",
+    "Aktifkan izin notifikasi jika ingin menerima pemberitahuan masjid."
+  ],
+  "supportEmail": "masjid@sditanakmuslim.id",
+  "accountHelp": "Permintaan penutupan akun dapat diajukan melalui halaman Akun di aplikasi atau melalui email bantuan.",
+  "screenshots": [
+    {
+      "src": "./images/daarut-taubah/beranda.jpg",
+      "alt": "Masjid Daarut Taubah - beranda",
+      "width": 1220,
+      "height": 2712
+    },
+    {
+      "src": "./images/daarut-taubah/kajian.jpg",
+      "alt": "Masjid Daarut Taubah - kajian",
+      "width": 1220,
+      "height": 2712
+    },
+    {
+      "src": "./images/daarut-taubah/donasi.jpg",
+      "alt": "Masjid Daarut Taubah - donasi",
+      "width": 1220,
+      "height": 2712
+    },
+    {
+      "src": "./images/daarut-taubah/akun.jpg",
+      "alt": "Masjid Daarut Taubah - akun",
+      "width": 1220,
+      "height": 2712
+    },
+    {
+      "src": "./images/daarut-taubah/admin.jpg",
+      "alt": "Masjid Daarut Taubah - admin",
+      "width": 1220,
+      "height": 2712
+    },
+    {
+      "src": "./images/daarut-taubah/keuangan.jpg",
+      "alt": "Masjid Daarut Taubah - keuangan",
+      "width": 1220,
+      "height": 2712
+    }
+  ],
+  "screenshot": "./images/daarut-taubah/beranda.jpg",
+  "screenshotAlt": "Beranda Masjid Daarut Taubah",
+  "screenshotIsPlaceholder": false,
+  "downloadUrl": "https://github.com/samatech-01/samatech-app-release/releases/download/daarut-taubah-0.1.0/masjidsdit-release.apk"
+},
 ];
 
 // Ringkasan presentasi detail; alur aktivasi resmi tidak berubah.

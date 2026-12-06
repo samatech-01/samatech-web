@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, Download, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Download, MessageCircle, Landmark } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { getDownloadUrl } from '../data/products';
 import { getLicensePrice } from '../data/productPresentation';
@@ -23,11 +23,11 @@ export function ContactButton({ className = 'button primary', children = 'Hubung
     : <span className="contact-unavailable">Kontak resmi segera tersedia</span>;
 }
 export function ProductIcon({ product, size = 26 }) {
-  return <span className={`product-icon ${product.id}`}><img src={product.icon} alt={`Ikon ${product.name}`} width="512" height="512" decoding="async" /></span>;
+  return <span className={`product-icon ${product.id}`}>{product.icon ? <img src={product.icon} alt={`Ikon ${product.name}`} width="512" height="512" decoding="async" /> : <Landmark size={size} aria-hidden="true" />}</span>;
 }
 export function ProductCard({ product, delay = 0 }) {
   const price = getLicensePrice(product);
-  return <Reveal className="product-card-reveal" delay={delay}><article className="product-card"><div className="product-card-identity"><ProductIcon product={product} size={33} /><div><h3>{product.name}</h3><span className="product-category">{product.category}</span></div></div><p>{product.description}</p><div className="product-license-status"><span>Lisensi</span><strong>{price || 'Harga belum diumumkan'}</strong><small>{product.paymentType} · {product.licenseScope}</small></div><div className="product-actions"><Link className="button secondary" to={`/produk/${product.id}`}>Detail <ArrowUpRight size={16} /><span className="sr-only"> {product.name}</span></Link><DownloadButton product={product} /></div></article></Reveal>;
+  return <Reveal className="product-card-reveal" delay={delay}><article className="product-card"><div className="product-card-identity"><ProductIcon product={product} size={33} /><div><h3>{product.name}</h3><span className="product-category">{product.category}</span></div></div><p>{product.description}</p>{!product.hidePricing && <div className="product-license-status"><span>Lisensi</span><strong>{price || 'Harga belum diumumkan'}</strong><small>{product.paymentType} · {product.licenseScope}</small></div>}<div className="product-actions"><Link className="button secondary" to={`/produk/${product.id}`}>Detail <ArrowUpRight size={16} /><span className="sr-only"> {product.name}</span></Link><DownloadButton product={product} /></div></article></Reveal>;
 }
 export function PageHeading({ eyebrow, title, children }) {
   return <div className="page-heading"><Reveal className="container"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{children && <p>{children}</p>}</Reveal></div>;

@@ -23,6 +23,6 @@ export function getTechnicalInfo(product) {
     ['Developer', product.developer], ['Platform', product.platform],
     ['Kategori', product.category], ['Versi', product.version],
     ['Minimum Android', product.minAndroid], ['Ukuran APK', product.fileSize],
-    ['Diperbarui', product.updatedAt],
+    ['Diperbarui', product.updatedAt], ['Koneksi', product.connection],
   ].filter(([, value]) => value != null && value !== '');
 }

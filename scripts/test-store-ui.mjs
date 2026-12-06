@@ -44,8 +44,19 @@ try {
     const card = document.querySelector(`.ready-app-card a[href="/produk/${product.id}"]`)?.closest('.ready-app-card');
     assert.ok(card, `Kartu katalog tersedia untuk ${product.id}`);
     assert.equal(card.querySelector('.ready-app-license strong')?.textContent ?? null, getLicensePrice(product), `Harga katalog sesuai konfigurasi ${product.id}`);
-    assert.ok(card.querySelector('.ready-app-license').textContent.includes(`${product.paymentType} · ${product.licenseScope}`));
+    if (product.hidePricing) assert.equal(card.querySelector('.ready-app-license'), null);
+    else assert.ok(card.querySelector('.ready-app-license').textContent.includes(`${product.paymentType} · ${product.licenseScope}`));
   }
+  await click(document.querySelector('a[href="/produk/daarut-taubah"]'));
+  assert.equal(document.querySelector('h1').textContent, 'Masjid Daarut Taubah');
+  assert.equal(document.querySelector('.app-header-pricing'), null);
+  assert.equal(document.querySelector('.app-license-pricing'), null);
+  assert.doesNotMatch(document.querySelector('.app-marketplace').textContent, /Rp|Harga belum|Ketentuan Lisensi|Cara Aktivasi/);
+  assert.equal(document.querySelectorAll('.screenshot-slide').length, 6);
+  assert.equal(document.querySelector('.app-header-actions a').href, products.find(p => p.id === 'daarut-taubah').downloadUrl);
+  assert.ok(document.querySelector('a[href="mailto:masjid@sditanakmuslim.id"]'));
+  assert.match(document.querySelector('.app-marketplace').textContent, /Cara Memasang/);
+  await click(document.querySelector('.app-back'));
   assert.ok([...document.querySelectorAll('.ready-card-shell')].every(shell => !shell.hasAttribute('style')), 'Ikon katalog tampil tanpa animasi opacity awal');
   assert.match(readFileSync('src/pages/products.css', 'utf8'), /\.ready-catalog \.ready-app-identity > \.product-icon > img \{[^}]*border:\s*1px solid #ffffff;/, 'Border ikon katalog tetap putih di CSS');
   assert.match(readFileSync('src/styles.css', 'utf8'), /\.store-home \.product-icon > img \{[^}]*border:\s*1px solid #fff;/, 'Border ikon Beranda tetap putih di CSS');
