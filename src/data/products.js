@@ -350,7 +350,7 @@ export const products = [
   "developer": "Samatech.sbs dan Pengurus Masjid Daarut Taubah",
   "platform": "Android",
   "hidePricing": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAndroid": "8.0 atau lebih baru",
   "price": null,
   "licensePrice": null,
@@ -420,7 +420,7 @@ export const products = [
   "screenshot": "./images/daarut-taubah/beranda.jpg",
   "screenshotAlt": "Beranda Masjid Daarut Taubah",
   "screenshotIsPlaceholder": false,
-  "downloadUrl": "https://github.com/samatech-01/samatech-app-release/releases/download/daarut-taubah-0.1.0/masjidsdit-release.apk"
+  "downloadUrl": "https://github.com/samatech-01/samatech-app-release/releases/download/daarut-taubah-0.1.1/masjidsdit-release.apk"
 },
 ];
 
